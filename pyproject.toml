@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dalgpy"
+version = "1.0.0"
+description = "Symbolic Python package for Dixon's algebra T = R ⊗ C ⊗ H ⊗ O and its associative real endomorphism algebra End_R(T) ≅ Cl(2, 10)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "sympy>=1.12",
+]
+keywords = [
+    "division-algebras",
+    "dixon-algebra",
+    "quaternions",
+    "octonions",
+    "clifford-algebra",
+    "standard-model",
+    "noncommutative-geometry",
+    "sympy",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["dalgpy*"]
+
+[tool.setuptools.package-data]
+dalgpy = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "dalgpy_test.py"]
+python_files = ["test_*.py", "*_test.py"]
